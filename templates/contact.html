@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | Megha Wisdom{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Connect with our engineering team to discuss how we can scale your digital ecosystem.</p>
+    </div>
+</section>
+
+<section class="contact-section container">
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3>Start a Conversation</h3>
+            <p>Whether you are looking to build a custom product extension, migrate legacy infrastructure, or explore enterprise AI solutions, our team is here to help.</p>
+            
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <h4>Location</h4>
+                  <p>Hyderabad</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <h4>Direct Email</h4>
+                  <p>hello@meghawisdom.com</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <h4>Phone Support</h4>
+                  <p>+91 833 297 9898</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+            <!-- Flash Messages for Form Status -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('contact') }}" method="POST" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Business Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="john@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" placeholder="Enterprise Corp">
+                </div>
+                <div class="form-group">
+                    <label for="message">Project Details / Message *</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

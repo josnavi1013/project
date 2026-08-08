@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Megha Wisdom | AI-Native Enterprise Engineering{% endblock %}</title>
+    <!-- FontAwesome for Enterprise Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <!-- Navbar Logo with Flask url_for -->
+            <a href="{{ url_for('home') }}" class="logo-link">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Megha Wisdom Logo" class="site-logo">
+            </a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="{{ url_for('home') }}#thesisSection">How we work</a>
+                <a href="{{ url_for('home') }}#practiceSection">What we build</a>
+                <a href="{{ url_for('home') }}#teamSection">The Team</a>
+                <a href="{{ url_for('home') }}#engagementModels">Engagement models</a>
+                <a href="{{ url_for('home')}}#selectedWork">Case studies</a>
+                <a href="{{ url_for('home')}}#contact" class="effect"
+                    
+                    style="border-radius: 50px; background: transparent; border: 1px solid var(--border-color); color: var(--text-main) !important; padding: 0.5rem 1.2rem;">
+                   Talk
+                    to us
+                </a>
+            </nav>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Enterprise Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <!-- Footer Logo with Flask url_for -->
+                <a href="{{ url_for('home') }}" class="footer-logo-link">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Megha Wisdom Logo" class="footer-logo">
+                </a>
+                <p>AI-native engineering teams specializing in custom product extensions, smart integrations, and
+                    outcome-linked tech consulting.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">AI-Native Engineering</a></li>
+                    <li><a href="{{ url_for('home') }}">Enterprise Extensions</a></li>
+                    <li><a href="{{ url_for('home') }}">Custom Product Replacements</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('home') }}">About Us</a></li>
+                    <li><a href="{{ url_for('home') }}">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Megha Wisdom. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
